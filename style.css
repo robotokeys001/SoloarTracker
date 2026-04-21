@@ -1,0 +1,276 @@
+ @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .titolo{
+            font-size: 48px;
+        }
+        body{
+            background-color: bisque;
+            font-family: 'Inter', sans-serif;
+        }
+        .headline{
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            color: #333;
+            align-items: center;
+            
+        }
+        
+        .sun {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            align-self: center;
+            
+            
+        
+        }
+
+        /* Il cerchio centrale */
+        .sun-body {
+            position: absolute;
+            
+            top:20px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+            background: #ff4757;
+            border-radius: 50%;
+            z-index: 2;
+            }
+
+        /* Definizione dei raggi come triangoli */
+        .ray {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+        
+            /* Creazione del triangolo con i bordi */
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 20px solid #ff4757;
+        
+            /* Punto di rotazione: spostiamo il raggio verso l'esterno 
+            e lo ruotiamo in base alla variabile --angle 
+            */
+            transform-origin: 50% 0%; 
+            transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-35px);
+        }
+        .content-center{
+            display: flex;
+            justify-content: center; /* AGGIUNTO: Centra le due card orizzontalmente */
+            gap: 30px;
+            flex-wrap: wrap; 
+            padding: 20px; /* Aggiunto un po' di respiro generale */  
+         }
+
+       .chart {
+            margin-left: 0;  
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(244, 244, 244, 0.505);
+            border-radius: 30px;
+            width: clamp(300px, 45vw, 1000px); /* Modificato da 45vw a 40vw */
+            height: fit-content;
+            max-width: 100%;
+            backdrop-filter: blur(15px);
+            
+            /* Padding generoso per dare respiro al box */
+            padding: 30px 40px; 
+        }
+
+        .arch-container {
+            position: relative;
+            
+            /* Decidiamo noi la larghezza dell'arco! */
+            width: 100%;
+            
+            /* L'altezza sarà la metà esatta della larghezza (175px) */
+            aspect-ratio: 2 / 1; 
+            margin-top: -30px;
+            
+        } 
+
+        .arch {
+            align-self: center;
+            width: 100%;
+            height: fit-content;
+            
+        }
+
+        /* L'ago */
+        #needle {
+            background: #ff4757;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            position: absolute;
+            
+            /* POSIZIONAMENTO CALCOLATO: */
+            left: 50%;
+            bottom: 20%;          /* ancora alla base del container */
+            height: 35%;       /* percentuale dell'altezza del container */          /* Si ancora perfettamente alla base dell'arco */
+            width: 6px;
+            
+            
+            transform-origin: bottom center;
+            margin-left: -3px;  /* Perfettamente centrato sulla linea */
+            border-radius: 4px 4px 0 0;
+        }
+
+        /* Perno centrale */
+        .center-node {
+            position: absolute;
+            left: 50%;
+            bottom: calc(20% - 15px);     /* Centrato a cavallo della linea di fondo */
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #222;
+            border-radius: 50%;
+            z-index: 11;
+        }
+
+        .label {
+            font-family: Inter;
+            font-size: clamp(1.2rem, 3vw, 2.5rem);  /* scala tra 1.2rem e 2.5rem */
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-top: -90px; /* ← oppure qui */
+            
+        }
+
+        
+
+        .valoreLuce{
+            /* --- RECUPERATO DA .scheda-luce --- */
+            background-color: rgba(244, 244, 244, 0.505); 
+            border-radius: 30px;
+            backdrop-filter: blur(15px); /* Aggiunto per renderlo identico a .chart */
+            
+            /* --- MANTENIMENTO CONTAINER QUERIES --- */
+            container-type: inline-size;
+            container-name: scheda;
+
+            /* --- LAYOUT ORIGINALE SISTEMATO --- */
+            width: clamp(300px, 45vw, 1000px); /* Modificato da 45vw a 40vw */
+            height: fit-content; /* Fa sì che la card avvolga il suo contenuto senza tagliarlo */
+            padding: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden; /* Essenziale per non far uscire i raggi del sole */
+            gap: 20px; /* Aggiunge spazio automatico tra il sole e i testi */
+        }
+
+        .sun-center {
+            position: relative;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            width: clamp(120px, 30vw, 180px); 
+            height: clamp(120px, 30vw, 180px);
+            --sun-size: clamp(120px, 35cqi, 200px);
+            --ray-w:      calc(var(--sun-size) * 0.22);
+            --ray-h:      calc(var(--sun-size) * 0.48);
+            --ray-origin: calc(var(--sun-size) * 0.40);
+            --ray-shift:  calc(var(--sun-size) * -0.45);
+        }
+
+        .sun-center-ray {
+            position: absolute;
+
+            border-left:   var(--ray-w) solid transparent;
+            border-right:  var(--ray-w) solid transparent;
+            border-bottom: var(--ray-h) solid #ff4757;
+
+            z-index: 1;
+
+            transform-origin: 50% var(--ray-origin);
+            transform: translate(0%, -33%) rotate(var(--angle)) translateY(var(--ray-shift));
+        }
+                    
+            
+        .sun-center-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff4757; 
+            border-radius: 50%;
+            z-index: 2;
+            
+            }
+
+        
+
+        .valore-luce-p {
+            font-size: clamp(1.2rem, 3vw, 2.5rem);
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-top:70px;
+            
+        }
+
+        .dato-luce-s, .dato-luce-d {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            margin-top: -20px;
+        }
+
+        .riconoscimenti{
+            
+            display: flex;
+            flex-direction: row;
+        }
+        .fatto{
+            font-size: 26px;
+            margin-left: 20px;
+            font-family: Inter;
+        }
+        
+        .nomi{
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            font-family: Inter;
+            list-style:none;
+            align-items: center;
+            justify-content: center;
+            
+            
+        }
+     
+        /* Media query per mobile */
+    @media (max-width: 768px) {
+        .content-center {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .chart,
+        .valoreLuce {
+            width: 90vw;   /* quasi tutta la larghezza dello schermo */
+        }
+
+        .label {
+            margin-top: -60px;  /* meno margine negativo su schermi piccoli */
+        }
+    }
